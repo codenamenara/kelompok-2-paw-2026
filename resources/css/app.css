@@ -9,3 +9,10 @@
     --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
         'Segoe UI Symbol', 'Noto Color Emoji';
 }
+
+:root {
+    --bgcolor: rgb(255, 254, 228);
+    --color1:  rgb(255, 230, 0);
+    --accent: rgb(178, 0, 0);
+    --accent2: rgb(102, 220, 11);
+}
