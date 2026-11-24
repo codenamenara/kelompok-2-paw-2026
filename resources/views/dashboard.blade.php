@@ -6,15 +6,22 @@
     <title>Dashboard</title>
 
     <style>
-        :root {
+    :root {
     --bgcolor: rgb(255, 254, 228);
     --color1:  rgb(255, 235, 191);
+    --colo2: rgb(255,174,0);
     --accent: rgb(178, 0, 0);
     --accent2: rgb(102, 220, 11);
+    --accent3: rgb(41,37,31)
 }
 
+*b{
+    box-sizing: border-box;
+}
 body{
 background-color: var(--bgcolor);
+margin: 0;
+padding: 10px 10px;
 display: flex;
 align-items: center;
 flex-direction: column;
@@ -23,46 +30,56 @@ flex-direction: column;
 #dashboard-header{
     display: flex;
     align-items:center;
-    margin-bottom: 40px;
+    justify-content: center;
+    margin-bottom: 20px;
+    gap: 15px
+}
+
+#logo img{
+    height:80px;
+    width:auto;
 }
 
 .dashboard-title{
-    font-family: Arial Narrow, sans-serif;
+    font-family:Arial, Helvetica, sans-serif;
     font-size: 55px;
     margin: 0;
     color: var(--accent);
+    text-shadow: 2px 2px 1px black;
 }
 
 .rangkuman-container{
-    display: flex;
-    flex-direction: row;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 20px;
-    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
 }
 
 .rangkuman-card {
-    diplay: flex;
+    display: flex;
     flex-direction: column;
-    align-items: center;
     background-color: var(--color1);
-    width: 400px;
-    border: 2px solid black;
+    padding: 20px;
+    min-height: 230px;
+    width: auto;
+    border-radius: 25px;
+    border: 1px solid #F0E3D1;
+    box-shadow: 0 5px 15px rgba(70, 30, 0, 0.12);
+
 }
 
 .rangkuman-title{
     color: var(--accent);
-    font-family: Arial Narrow, sans-serif;
-    padding: 10px;
+    font-family: Arial, Helvetica, sans-serif;
     font-size: 40px;
+    margin: 15px, 0;
+
 }
 
 .rangkuman-content{
-    color: var(--accent);
-    font-family: Arial Narrow, sans-serif;
+    color: black;
+    font-family: Arial, Helvetica, sans-serif;
     font-size: 30px;
-    padding-left: 10px;
+    text-align: left;
 }
 
 .stok-menu-btn{
@@ -70,10 +87,15 @@ flex-direction: column;
     height: 100px;
     background-color:var(--accent2);
     color: var(--bgcolor);
-    font-family: Arial Narrow, sans-serif;
+    font-family:Arial, Helvetica, sans-serif;
     font-size: 30px;
     font-weight: bold;
-    border: 2px solid black;
+    border-radius: 25px;
+    border: 1px solid #F0E3D1;
+    box-shadow: 0 5px 15px rgba(70, 30, 0, 0.12);
+    grid-column: 1 / -1;
+    width: 100%;
+    height: 100px;
 }
     </style>
 </head>
@@ -84,7 +106,7 @@ flex-direction: column;
             <div id="logo">
                 <img src="images/logo.png.png" alt="saraslice logo" style="width:auto; height: 100px; margin: 20px;">
             </div>
-            <h1 class="dashboard-title">SaraSlice <span style="color:var(--color1); background-color:var(--accent)">Dashboard</span> (˶˃ ᵕ ˂˶)</h1>
+            <h1 class="dashboard-title">SaraSlice <span style="color:var(--color1); background-color:var(--accent);">Dashboard</span> (˶˃ ᵕ ˂˶)</h1>
         </div>
 </header>
     
@@ -94,7 +116,7 @@ flex-direction: column;
         
     <div class = "rangkuman-card">
             <h1 class = "rangkuman-title"> 
-                Total Penjualan!!
+                Total Penjualan
             </h1>
             <p class = "rangkuman-content">
                Rp {{ number_format($totalPenjualan, 0, ',', '.')}}
@@ -103,7 +125,7 @@ flex-direction: column;
 
 <div class = "rangkuman-card">
             <h1 class = "rangkuman-title"> 
-                Peringkat Menu!!
+                Peringkat Menu
             </h1>
             @foreach ($peringkatMenu as $menu)
             <p class = "rangkuman-content">
