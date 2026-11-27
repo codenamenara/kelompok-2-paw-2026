@@ -3,6 +3,9 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use App\Models\DetailPesanan;
+use App\Models\Pesanan;
+use Illuminate\Support\Facades\DB;
 
 class PemesananController extends Controller
 {
@@ -83,4 +86,61 @@ class PemesananController extends Controller
 
         return back();
     }
+    public function simpan(Request $request)
+{
+    $request->validate([
+        'nomor_meja' => 'required|integer|min:1',
+        'catatan'    => 'nullable|string|max:255',
+    ]);
+
+    $keranjang = session('keranjang', []);
+
+    if (empty($keranjang)) {
+        return back()->with('error', 'Keranjang masih kosong.');
+    }
+
+    $menus = $this->daftarMenu();
+    foreach ($keranjang as $id => $item) {
+        if (!isset($menus[$id]) || $item['jumlah'] > $menus[$id]['stok']) {
+            return back()->with('error', 'Stok ' . $item['nama'] . ' tidak cukup, cek keranjang lagi.');
+        }
+    }
+
+    $total = 0;
+foreach ($keranjang as $item) {
+    $total += $item['harga'] * $item['jumlah'];
 }
+
+$pesanan = DB::transaction(function () use ($request, $keranjang, $total) {
+    $pesanan = Pesanan::create([
+        'user_id'     => 1, // sementara, nanti diganti auth()->id() dari login Nabila
+        'nomor_meja'  => $request->nomor_meja,
+        'catatan'     => $request->catatan,
+        'total_harga' => $total,
+    ]);
+
+    foreach ($keranjang as $menuId => $item) {
+        DetailPesanan::create([
+            'pesanan_id' => $pesanan->id,
+            'menu_id'    => $menuId,
+            'nama_menu'  => $item['nama'],
+            'harga'      => $item['harga'],
+            'jumlah'     => $item['jumlah'],
+        ]);
+    }
+
+    return $pesanan;
+});
+
+session()->forget('keranjang');
+
+return redirect()->route('pemesanan.konfirmasi', $pesanan);
+}
+public function konfirmasi(Pesanan $pesanan)
+{
+    $detail = DetailPesanan::where('pesanan_id', $pesanan->id)->get();
+
+    return view('pemesanan.konfirmasi', compact('pesanan', 'detail'));
+}
+}
+
