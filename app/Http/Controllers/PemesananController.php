@@ -12,10 +12,11 @@ class PemesananController extends Controller
     private function daftarMenu(): array
     {
         return [
-            1 => ['id' => 1, 'nama' => 'Nasi Goreng', 'harga' => 25000, 'stok' => 10],
-            2 => ['id' => 2, 'nama' => 'Mie Ayam',    'harga' => 20000, 'stok' => 5],
-            3 => ['id' => 3, 'nama' => 'Es Jeruk',    'harga' => 8000,  'stok' => 0],
-        ];
+    1 => ['id' => 1, 'nama' => 'Nasi Goreng', 'kategori' => 'food',     'harga' => 25000, 'stok' => 10],
+    2 => ['id' => 2, 'nama' => 'Mie Ayam',    'kategori' => 'food',     'harga' => 20000, 'stok' => 5],
+    3 => ['id' => 3, 'nama' => 'Es Jeruk',    'kategori' => 'beverage', 'harga' => 8000,  'stok' => 0],
+    4 => ['id' => 4, 'nama' => 'Es Teh',      'kategori' => 'beverage', 'harga' => 5000,  'stok' => 8],
+    ];
     }
 
     public function index()
