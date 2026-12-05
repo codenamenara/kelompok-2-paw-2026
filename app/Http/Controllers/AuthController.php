@@ -85,6 +85,6 @@ class AuthController extends Controller
     {
         return $user->role === 'admin'
             ? redirect()->route('admin.dashboard')
-            : redirect()->route('customer.home');
+            : redirect()->route('/dashboard');
     }
 }
