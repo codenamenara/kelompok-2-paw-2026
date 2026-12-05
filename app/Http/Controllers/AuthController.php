@@ -69,7 +69,7 @@ class AuthController extends Controller
         Auth::login($user);
         $request->session()->regenerate();
 
-        return redirect()->route('customer.home');
+        return redirect()->route('/dashboard');
     }
 
     public function logout(Request $request)
