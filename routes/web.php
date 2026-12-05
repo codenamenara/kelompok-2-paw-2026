@@ -1,6 +1,6 @@
 <?php
 use App\Http\Controllers\PemesananController;
-
+use App\Http\Controllers\StokMenuController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\DashboardController;
 
@@ -18,3 +18,5 @@ Route::get('/pemesanan/{pesanan}', [PemesananController::class, 'konfirmasi'])
     ->whereNumber('pesanan')
     ->name('pemesanan.konfirmasi');
 Route::get('/dashboard', [DashboardController::class, 'index']);
+Route::get('/stok', [StokMenuController::class, 'index'])->name('stok.index');
+Route::post('/stok/{menu}/tambah', [StokMenuController::class, 'tambahStok'])->name('stok.tambah');
