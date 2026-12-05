@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use App\Models\Menu;
 
 class DashboardController extends Controller
 {
@@ -10,13 +11,13 @@ class DashboardController extends Controller
 // PAKE PLACEHOLDER DULU, NANTI KALO DATABASE SELESAI KITA CONNECT
     public function index()
     {
-        $totalPenjualan = 2000000;
+       $menus = Menu::all();
+       
+       $totalPenjualan = 2000000;
 
-        $peringkatMenu = [
-            ['nama' => 'pizza', 'terjual' => 70],
-            ['nama' => 'es cendol', 'terjual' => 60],
-            ['nama' => 'matcha labubu pizza', 'terjual' => 50]
-        ];
+       $peringkatMenu = Menu::orderBy('stok_menus', 'desc')
+            ->take(3)
+            ->get();
 
         return view('dashboard', compact(
         'totalPenjualan',

@@ -188,13 +188,14 @@ body{
     object-fit: cover;
 }
 
-.dashboard-name{
+.dashboard-name {
     position: absolute;
     top: 41px;
     left: 141px;
     font-weight: 700;
     color: #463b2b;
-    font-size: 48px;
+    font-size: 43px;
+    letter-spacing: -1.5px;
 }
 
 .dashboard-tagline {
@@ -215,9 +216,10 @@ body{
     display: flex;
     flex-direction: column;
     background-color: #ffffff;
-    border-radius: 30px;
     overflow: hidden;
-    box-shadow: 0px 4px 16.3px #00000040;
+    border-radius: 22px;
+    border: 1px solid #f0eadb;
+    box-shadow: 0 6px 24px rgba(70, 59, 43, 0.09);
 }
 
 .rangkuman-title{
@@ -225,24 +227,26 @@ body{
     margin-top: 30px;
     font-weight: 700;
     color: #463b2b;
-    font-size: 36.4px;
+    font-size: 29px;
+    letter-spacing: -0.7px;
 }
 
 .total-penjualan {
     margin-left: 29px;
     margin-top: 40px;
     font-weight: 700;
-    color: #1e1e1e;
-    font-size: 63.7px;
+    color: #b20000;
+    font-size: 55px;
+    letter-spacing: -2px;
 }
 
 .update-note {
     margin-left: 29px;
     margin-top: auto;
     margin-bottom: 25px;
-    font-style: italic;
-    color: #463b2b;
-    font-size: 16px;
+    font-style: normal;
+    color: #a49a89;
+    font-size: 13px;
 }
 
 .ranking-card {
@@ -254,18 +258,19 @@ body{
     display: flex;
     flex-direction: column;
     background-color: #ffffff;
-    border-radius: 30px;
     overflow: hidden;
-    box-shadow: 0px 4px 16.3px #00000040;
+    border-radius: 22px;
+    border: 1px solid #f0eadb;
+    box-shadow: 0 6px 24px rgba(70, 59, 43, 0.09);
 }
 
 .ranking-list{
     margin-left: 29px;
     margin-top: 15px;
-    font-style: italic;
-    color: #000000;
-    font-size: 25.4px;
-    line-height: 1.35;
+    font-style: normal;
+    font-size: 20px;
+    line-height: 1.8;
+    color: #463b2b;
 }
 
 .logout-button{
@@ -328,7 +333,7 @@ body{
 
 <div class="dashboard-container">
 
-    <img class="dashboard-logo" src="images/logo.png.png" alt="SaraSlice Logo">
+    <img class="dashboard-logo" src="{{ asset('images/logo.png.png') }}" alt="SaraSlice Logo">
 
     <div class="dashboard-name">SaraSlice</div>
 
@@ -348,7 +353,7 @@ body{
         </div>
 
         <div class="update-note">
-            *Updated every month
+            *Updated every refresh
         </div>
 
     </div>
@@ -365,9 +370,9 @@ body{
 
                 <div>
                     <span style="font-weight: bold">
-                        {{ $menu['nama'] }}
+                        {{ $menu->nama_menus }}
                     </span>
-                    ~ {{ $menu['terjual'] }} terjual
+                    ~ {{ $menu->stok_menus }} stok
                 </div>
 
             @endforeach
@@ -375,7 +380,7 @@ body{
         </div>
 
         <div class="update-note">
-            *Updated every month
+            *Updated every refresh
         </div>
 
     </div>
@@ -384,7 +389,7 @@ body{
         Logout
     </button>
 
-    <button class="stock-button" onclick="window.location.href='stok-menu.php'">
+    <button class="stock-button" onclick="window.location.href='Menu.php'">
         Stok Menu
     </button>
 
