@@ -77,12 +77,18 @@
     .pemesanan .panel > .inline { display: block; margin-top: 12px; text-align: center; }
     .pemesanan .tombol-kosongkan { margin: 0; padding: 4px; background: transparent; color: var(--aksen); font-size: 14px; font-weight: 400; text-decoration: underline; }
 
+    /* Logo */
+    .pemesanan .topbar { display: flex; align-items: center; margin-bottom: 16px; }
+    .pemesanan .logo { display: block; height: 72px; width: auto; }
 </style>
 
 <div class="pemesanan">
 <div class="halaman">
 
     <div class="kolom-menu">
+        <header class="topbar">
+        <img src="{{ asset('images/logo.png.png') }}" alt="Logo Sara Slice" class="logo">
+    </header>
         <section class="banner">
             <h2>Pesan Sendiri,<br>Langsung dari meja, tanpa perlu ngantri</h2>
             <p>Pilih menu, isi nomor meja, lalu bayar. Simpel!</p>
