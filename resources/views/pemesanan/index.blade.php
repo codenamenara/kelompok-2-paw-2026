@@ -2,17 +2,20 @@
     body { margin: 0; }
 
     .pemesanan {
-        --latar: #FFFEE4;
-        --utama: #FFAE00;
-        --aksen: #B20000;
-        --sukses: #66DC0B;
-        --teks: #29251F;
-        min-height: 100vh;
-        padding: 20px;
-        background: var(--latar);
-        color: var(--teks);
-        font-family: sans-serif;
-    }
+    --latar: #FFFEE4;
+    --utama: #FFAE00;
+    --aksen: #B20000;
+    --sukses: #66DC0B;
+    --teks: #29251F;
+
+    width: 100vw;
+    min-height: 100vh;
+    margin-left: calc(50% - 50vw);
+    padding: 30px 40px;
+    background: var(--latar);
+    color: var(--teks);
+    font-family: sans-serif;
+}
     .pemesanan * { box-sizing: border-box; }
     .pemesanan h1, .pemesanan h2, .pemesanan h3, .pemesanan p { margin: 0; }
     .pemesanan [hidden] { display: none !important; }
@@ -26,8 +29,16 @@
     .pemesanan .harga { color: var(--aksen); font-weight: bold; }
     .pemesanan .pesan-error { color: var(--aksen); margin-bottom: 12px; }
 
-    .pemesanan .halaman { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 24px; align-items: start; max-width: 1200px; margin: 0 auto; }
-    @media (max-width: 800px) { .pemesanan .halaman { grid-template-columns: 1fr; } }
+    .pemesanan .halaman {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 380px;
+    gap: 28px;
+    align-items: start;
+
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+}
 
     .pemesanan .banner { padding: 24px; margin-bottom: 20px; border-radius: 12px; background: linear-gradient(100deg, #FFC85A, var(--utama)); }
     .pemesanan .banner h2 { color: var(--aksen); font-size: 28px; font-style: italic; text-transform: uppercase; line-height: 1.1; }
@@ -77,9 +88,82 @@
     .pemesanan .panel > .inline { display: block; margin-top: 12px; text-align: center; }
     .pemesanan .tombol-kosongkan { margin: 0; padding: 4px; background: transparent; color: var(--aksen); font-size: 14px; font-weight: 400; text-decoration: underline; }
 
+    /* SaraSlice Header */
+.pemesanan .brand-header {
+    max-width: 1400px;
+    margin: 0 auto 30px auto;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.pemesanan .brand-logo {
+    width: 89px;
+    height: 89px;
+    object-fit: contain;
+}
+
+.pemesanan .brand-info {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.pemesanan .brand-name {
+    font-weight: 700;
+    color: #463b2b;
+    font-size: 43px;
+    letter-spacing: -1.5px;
+}
+
+.pemesanan .brand-tagline {
+    font-style: italic;
+    color: #463b2b;
+    font-size: 16px;
+}
+
+@media (max-width: 600px) {
+    .pemesanan .brand-logo {
+        width: 65px;
+        height: 65px;
+    }
+
+    .pemesanan .brand-name {
+        font-size: 30px;
+    }
+
+    .pemesanan .brand-tagline {
+        font-size: 13px;
+    }
+}
+
+
+
 </style>
 
 <div class="pemesanan">
+    <div class="pemesanan">
+
+    <!-- SaraSlice Header -->
+    <header class="brand-header">
+
+        <img
+            class="brand-logo"
+            src="{{ asset('images/logo.png.png') }}"
+            alt="SaraSlice Logo"
+        >
+
+        <div class="brand-info">
+            <div class="brand-name">SaraSlice</div>
+
+            <p class="brand-tagline">
+                Every bite feels like the first one
+            </p>
+        </div>
+
+    </header>
+
+    <div class="halaman">
 <div class="halaman">
 
     <div class="kolom-menu">
