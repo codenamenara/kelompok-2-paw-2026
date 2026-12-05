@@ -2,6 +2,7 @@
 use App\Http\Controllers\PemesananController;
 
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\DashboardController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -16,3 +17,4 @@ Route::post('/pemesanan', [PemesananController::class, 'simpan'])->name('pemesan
 Route::get('/pemesanan/{pesanan}', [PemesananController::class, 'konfirmasi'])
     ->whereNumber('pesanan')
     ->name('pemesanan.konfirmasi');
+Route::get('/dashboard', [DashboardController::class, 'index']);
