@@ -104,13 +104,14 @@
             <button type="button" class="chip aktif" data-kategori="semua">Semua</button>
             <button type="button" class="chip" data-kategori="food">Makanan</button>
             <button type="button" class="chip" data-kategori="beverage">Minuman</button>
+            <button type="button" class="chip" data-kategori="dessert">Dessert</button>
         </div>
 
         <div class="daftar-menu">
             @foreach ($menus as $menu)
                 @php $sisa = $menu['stok'] - ($keranjang[$menu['id']]['jumlah'] ?? 0); @endphp
                 <article class="kartu" data-kategori="{{ $menu['kategori'] }}" data-nama="{{ mb_strtolower($menu['nama']) }}">
-                    <div class="foto">{{ $menu['kategori'] === 'beverage' ? '🥤' : '🍛' }}</div>
+                    <div class="foto">{{ match ($menu['kategori']) { 'beverage' => '🥤', 'dessert' => '🍰', default => '🍛' } }}</div>
                     <h3>{{ $menu['nama'] }}</h3>
 
                     @if ($sisa > 0)

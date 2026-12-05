@@ -16,6 +16,8 @@ class PemesananController extends Controller
     2 => ['id' => 2, 'nama' => 'Mie Ayam',    'kategori' => 'food',     'harga' => 20000, 'stok' => 5],
     3 => ['id' => 3, 'nama' => 'Es Jeruk',    'kategori' => 'beverage', 'harga' => 8000,  'stok' => 0],
     4 => ['id' => 4, 'nama' => 'Es Teh',      'kategori' => 'beverage', 'harga' => 5000,  'stok' => 8],
+    5 => ['id' => 5, 'nama' => 'Es Krim Vanila', 'kategori' => 'dessert', 'harga' => 12000, 'stok' => 6],
+    6 => ['id' => 6, 'nama' => 'Puding Coklat',  'kategori' => 'dessert', 'harga' => 10000, 'stok' => 0],
     ];
     }
 
